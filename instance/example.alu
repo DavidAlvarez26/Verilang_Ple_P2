@@ -1,0 +1,40 @@
+defmodule ArithmeticALU
+
+  // Imports
+  using Stdlib
+
+  // Spaces
+  defspace Nat end
+  defspace Int < Nat end
+  defspace Bool end
+  defspace Set end
+
+  // Operators
+  defoperator zero : Nat end
+  defoperator succ : Nat -> Nat end
+  defoperator plus : Nat -> Nat -> Nat [commutative] end
+  defoperator minus : Nat -> Nat -> Nat [associative:false] end
+  defoperator mult : Nat -> Nat -> Nat [commutative total:true] end
+  defoperator isZero : Nat -> Bool end
+  defoperator choose : Set -> Set [identity:∅] end
+
+  // Variables
+  defvar n : Nat, m : Nat, k : Nat end
+  defvar b : Bool, s : Set end
+
+  // Rules
+  defrule (plus n zero) -> (n) end
+  defrule (plus n (succ m)) -> (succ (plus n m)) end
+  defrule (mult n zero) -> (zero) end
+
+  // Expressions
+  defexpression forall n in Nat . (plus n zero = n) end
+  defexpression forall n in Nat . (forall m in Nat . (plus n m = plus m n)) end
+  defexpression forall n in Nat . (exists m in Nat . (plus n m = plus m n)) end
+  defexpression forall n in Nat . (isZero zero and true) end
+  defexpression forall n in Nat . ((n + 1 >= n) or (n ** 2 > n)) end
+  defexpression forall s in Set . (choose s = ∅) end
+  defexpression true ≡ neg false end
+  defexpression 3.14 >= 2.0 end
+
+end
