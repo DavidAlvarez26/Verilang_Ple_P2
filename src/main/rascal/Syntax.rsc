@@ -11,9 +11,11 @@ lexical WhitespaceOrComment
 keyword Keywords
   = "defmodule" | "using"         | "defspace"      | "defrule"
   | "defoperator"                 | "defexpression" | "defvar"
+  | "defvalue"  | "defdata"
   | "forall"    | "exists"        | "end"           | "defer"
   | "and"       | "or"            | "neg"           | "in"
-  | "true"      | "false"
+  | "true"      | "false"         | "empty"         | "Int"           | "Bool"
+  | "Char"      | "String"        | "Real"
   ;
 
 lexical Id
@@ -24,6 +26,12 @@ lexical IntLit
 
 lexical FloatLit
   = ([0-9] [0-9]* "." [0-9] [0-9]* !>> [0-9]);
+
+lexical CharLit
+  = "\'" ![\'\n\r] "\'";
+
+lexical StringLit
+  = "\"" ![\"\n\r]* "\"";
 
 start syntax Program
   = program: Module m
@@ -44,6 +52,8 @@ syntax Declaration
   = spaceDecl: SpaceDecl decl
   | operatorDecl: OperatorDecl decl
   | varDecl: VarDecl decl
+  | valueDecl: ValueDecl decl
+  | dataDecl: DataDecl decl
   | ruleDecl: RuleDecl decl
   | expressionDecl: ExpressionDecl decl
   ;
@@ -59,7 +69,16 @@ syntax OperatorDecl
   ;
 
 syntax Type
-  = tp: Id name
+  = tp: TypeName name
+  ;
+
+syntax TypeName
+  = userType: Id name
+  | intType: "Int"
+  | boolType: "Bool"
+  | charType: "Char"
+  | stringType: "String"
+  | realType: "Real"
   ;
 
 syntax SigTail
@@ -78,6 +97,7 @@ syntax AttrItem
 syntax AttrValue
   = avId: Id name
   | avEmpty: "∅"
+  | avEmptyAscii: "empty"
   | avTrue: "true"
   | avFalse: "false"
   ;
@@ -92,6 +112,28 @@ syntax BinderTail
 
 syntax Binder
   = binder: Id name ":" Type typ
+  ;
+
+syntax ValueDecl
+  = valueDecl: "defvalue" Id name ":" Type typ "=" Literal val "end"
+  ;
+
+syntax DataDecl
+  = dataDecl: "defdata" Id name ":" Type typ "=" DataValue val "end"
+  ;
+
+syntax DataValue
+  = setValue: "{" DataElement head DataElementTail* tail "}"
+  | listValue: "[" DataElement head DataElementTail* tail "]"
+  ;
+
+syntax DataElementTail
+  = dataElementTail: "," DataElement next
+  ;
+
+syntax DataElement
+  = elementRef: Id name
+  | elementLiteral: Literal val
   ;
 
 syntax RuleDecl
@@ -158,6 +200,9 @@ syntax Literal
   = @category="constant.language" litTrue:  "true"
   | @category="constant.language" litFalse: "false"
   | @category="constant.language" litEmpty: "∅"
+  | @category="constant.language" litEmptyAscii: "empty"
   | @category="constant.numeric"  litInt:   IntLit n
   | @category="constant.numeric"  litFloat: FloatLit n
+  | @category="constant.character" litChar:  CharLit c
+  | @category="constant.character" litString: StringLit s
   ;

@@ -16,6 +16,8 @@ data Declaration
   = spaceDecl(SpaceDecl space)
   | operatorDecl(OperatorDecl operator)
   | varDecl(VarDecl vars)
+  | valueDecl(ValueDecl valDecl)
+  | dataDecl(DataDecl dataDefinition)
   | ruleDecl(RuleDecl rule)
   | expressionDecl(ExpressionDecl expression)
   ;
@@ -31,7 +33,16 @@ data OperatorDecl
   ;
 
 data Type
-  = tp(str name)
+  = tp(TypeName name)
+  ;
+
+data TypeName
+  = userType(str name)
+  | intType()
+  | boolType()
+  | charType()
+  | stringType()
+  | realType()
   ;
 
 data SigTail
@@ -50,6 +61,7 @@ data AttrItem
 data AttrValue
   = avId(str name)
   | avEmpty()
+  | avEmptyAscii()
   | avTrue()
   | avFalse()
   ;
@@ -64,6 +76,28 @@ data BinderTail
 
 data Binder
   = binder(str name, Type typ)
+  ;
+
+data ValueDecl
+  = valueDecl(str name, Type typ, Literal val)
+  ;
+
+data DataDecl
+  = dataDecl(str name, Type typ, DataValue val)
+  ;
+
+data DataValue
+  = setValue(DataElement head, list[DataElementTail] tail)
+  | listValue(DataElement head, list[DataElementTail] tail)
+  ;
+
+data DataElementTail
+  = dataElementTail(DataElement next)
+  ;
+
+data DataElement
+  = elementRef(str name)
+  | elementLiteral(Literal val)
   ;
 
 data RuleDecl
@@ -130,6 +164,9 @@ data Literal
   = litTrue()
   | litFalse()
   | litEmpty()
+  | litEmptyAscii()
   | litInt(int intVal)
   | litFloat(real floatVal)
+  | litChar(str charVal)
+  | litString(str stringVal)
   ;

@@ -1,0 +1,42 @@
+defmodule ArithmeticALU
+
+  using Stdlib
+
+  defspace Nat end
+  defspace Pos < Nat end
+  defspace BoolSpace end
+  defspace Set end
+
+  defoperator zero : Nat end
+  defoperator succ : Nat -> Nat end
+  defoperator plus : Nat -> Nat -> Nat [commutative] end
+  defoperator minus : Nat -> Nat -> Nat [associative:false] end
+  defoperator mult : Nat -> Nat -> Nat [commutative total:true] end
+  defoperator isZero : Nat -> Bool end
+  defoperator choose : Set -> Set [identity:empty] end
+
+  defvar n : Nat, m : Nat, k : Nat end
+  defvar b : Bool, s : Set end
+
+  defvalue answer : Int = 42 end
+  defvalue enabled : Bool = true end
+  defvalue initial : Char = 'A' end
+  defvalue label : String = "alu" end
+
+  defdata naturals : Nat = {zero, n, m} end
+  defdata flags : Bool = [enabled, true, b] end
+  defdata labels : String = {"alu", label} end
+
+  defrule (plus n zero) -> (n) end
+  defrule (plus n (succ m)) -> (succ (plus n m)) end
+  defrule (mult n zero) -> (zero) end
+
+  defexpression forall n in Nat . (plus n zero = n) end
+  defexpression forall n in Nat . (forall m in Nat . (plus n m = plus m n)) end
+  defexpression forall n in Nat . (exists m in Nat . (plus n m = plus m n)) end
+  defexpression forall n in Nat . (isZero zero and true) end
+  defexpression forall n in Nat . ((answer + 1 >= answer) or (answer ** 2 > answer)) end
+  defexpression forall s in Set . (choose s = empty) end
+  defexpression 3.14 >= 2.0 end
+
+end

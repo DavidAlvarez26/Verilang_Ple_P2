@@ -6,7 +6,7 @@ import util::LanguageServer;
 import Syntax;
 
 PathConfig pcfg = getProjectPathConfig(|project://verilang|);
-Language verilangLang = language(pcfg, "VeriLang", "alu", "Plugin", "contribs");
+Language verilangLang = language(pcfg, "VeriLang", "vl", "Plugin", "contribs");
 
 set[LanguageService] contribs() = {
   parser(start[Program] (str src, loc origin) {
